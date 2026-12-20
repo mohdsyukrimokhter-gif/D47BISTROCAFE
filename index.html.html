@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'47 Bistro Cafe | Modern Cuisine — Katakan pada Rasa</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF6F0',
+                        sand: '#F0E7DA',
+                        sandDark: '#E3D5C1',
+                        espresso: '#2C1E16',
+                        mocha: '#5C4334',
+                        terracotta: '#A65E2E',
+                        caramel: '#C87D4B',
+                        cream: '#FFFDF9'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Subtle Grid Texture matching the architectural storyboard feel */
+        body {
+            background-color: #FAF6F0;
+            color: #2C1E16;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                linear-gradient(to right, rgba(44, 30, 22, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(44, 30, 22, 0.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Smooth page transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C87D4B;
+            border-radius: 9999px;
+        }
+
+        /* Nav link active indicator */
+        .nav-link.active-nav {
+            color: #A65E2E;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link.active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #A65E2E;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-terracotta selection:text-white">
+
+    <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-espresso text-parchment flex items-center justify-center shadow-md group-hover:bg-terracotta transition-colors">
+                        <!-- Minimalist House + Utensil SVG Logo -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5L12 3l9 7.5" />
+                            <path d="M5 9.5V20h14V9.5" />
+                            <path d="M10 13v4" />
+                            <path d="M14 13v4" />
+                            <path d="M10 15h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-serif-display font-bold text-xl tracking-tight text-espresso">D'47 BISTROCAFE</span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Modern Cuisine</p>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <button onclick="navigateTo('home')" data-page="home" class="nav-link active-nav text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">Home</button>
+                    <button onclick="navigateTo('about')" data-page="about" class="nav-link text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">About Us</button>
+                    <button onclick="navigateTo('menu')" data-page="menu" class="nav-link text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">Menu & Order</button>
+                    <button onclick="navigateTo('gallery')" data-page="gallery" class="nav-link text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">Gallery</button>
+                    <button onclick="navigateTo('reviews')" data-page="reviews" class="nav-link text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">Reviews</button>
+                    <button onclick="navigateTo('contact')" data-page="contact" class="nav-link text-sm font-medium text-espresso/80 hover:text-terracotta transition py-1">Contact Us</button>
+                </nav>
+
+                <!-- Action Buttons (Cart + Mobile Menu Toggle) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-terracotta hover:bg-espresso text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Order Cart</span>
+                        <span id="header-cart-count" class="bg-parchment text-espresso text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-sand text-espresso hover:bg-sandDark transition">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-drawer" class="hidden md:hidden bg-cream border-t border-espresso/10 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">Home</button>
+            <button onclick="navigateTo('about')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">About Us</button>
+            <button onclick="navigateTo('menu')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">Menu & Order System</button>
+            <button onclick="navigateTo('gallery')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">Our Gallery</button>
+            <button onclick="navigateTo('reviews')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">Customer Reviews</button>
+            <button onclick="navigateTo('contact')" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand transition">Contact Us</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT VIEWS ==================== -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME (HOMEPAGE)                                   -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Hero Text Column -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-terracotta/20 text-terracotta text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                            100% Halal • Taman Bendahara, Pengkalan Chepa
+                        </div>
+
+                        <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12]">
+                            Let the <span class="italic text-terracotta">Pleasure</span> Speak.
+                        </h1>
+
+                        <p class="font-serif-display italic text-xl sm:text-2xl text-mocha">
+                            “Katakan pada Rasa”
+                        </p>
+
+                        <p class="text-base sm:text-lg text-mocha/90 leading-relaxed max-w-xl">
+                            Discover a variety of delicious meals, from authentic local favourites like <strong>Nasi Ayam Gulai </strong> to hearty Western-inspired platters — crafted fresh every day for students, families, and food lovers in Kelantan.
+                        </p>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button onclick="navigateTo('menu')" class="px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-parchment font-semibold text-sm sm:text-base shadow-md transition-all flex items-center gap-2">
+                                <span>Explore Menu</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="navigateTo('menu'); setTimeout(() => document.getElementById('order-panel-anchor').scrollIntoView({behavior:'smooth'}), 150)" class="px-7 py-3.5 rounded-full bg-sand hover:bg-sandDark text-espresso border border-espresso/15 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                                <i data-lucide="utensils" class="w-4 h-4 text-terracotta"></i>
+                                <span>Order Now</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Info Strip -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-md">
+                            <div>
+                                <p class="font-serif-display text-2xl font-bold text-espresso">RM3.50+</p>
+                                <p class="text-xs text-mocha">Student Budget</p>
+                            </div>
+                            <div>
+                                <p class="font-serif-display text-2xl font-bold text-espresso">All Day</p>
+                                <p class="text-xs text-mocha">Freshly Served</p>
+                            </div>
+                            <div>
+                                <p class="font-serif-display text-2xl font-bold text-espresso">4.9 ★</p>
+                                <p class="text-xs text-mocha">UMK Favourite</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Interactive Featured Dish Carousel -->
+                    <div class="lg:col-span-6">
+                        <div class="relative bg-sand rounded-3xl p-4 sm:p-6 border border-espresso/10 shadow-xl">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-espresso/5">
+                                <img id="carousel-img" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80" alt="Featured Dish" onerror="this.src='https://placehold.co/800x600/E3D5C1/2C1E16?text=D47+Signature+Dish'" class="w-full h-full object-cover transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent"></div>
+                                
+                                <!-- Carousel Badge -->
+                                <span id="carousel-tag" class="absolute top-4 left-4 bg-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                                    House Signature
+                                </span>
+
+                                <!-- Carousel Caption & Quick Add -->
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-parchment">
+                                    <div>
+                                        <h3 id="carousel-title" class="font-serif-display text-2xl font-bold">Nasi Ayam Gulai </h3>
+                                        <p id="carousel-desc" class="text-xs sm:text-sm text-parchment/85 line-clamp-1">Fragrant spiced rice paired with rich caramelized Ayam Masak Merah.</p>
+                                    </div>
+                                    <button id="carousel-add-btn" onclick="addCarouselItemToCart()" class="shrink-0 bg-parchment hover:bg-caramel hover:text-white text-espresso font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow transition flex items-center gap-1.5">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                        <span id="carousel-price">Add • RM 8.50</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Carousel Controls -->
+                            <div class="flex items-center justify-between mt-4 px-1">
+                                <div id="carousel-dots" class="flex items-center gap-2"></div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="prevSlide()" aria-label="Previous Dish" class="w-10 h-10 rounded-full bg-cream hover:bg-espresso hover:text-white text-espresso border border-espresso/15 flex items-center justify-center transition">
+                                        <i data-lucide="chevrons-left" class="w-5 h-5"></i>
+                                    </button>
+                                    <button onclick="nextSlide()" aria-label="Next Dish" class="w-10 h-10 rounded-full bg-cream hover:bg-espresso hover:text-white text-espresso border border-espresso/15 flex items-center justify-center transition">
+                                        <i data-lucide="chevrons-right" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Highlights Strip -->
+            <div class="bg-sand border-y border-espresso/10 py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-cream p-6 rounded-2xl border border-espresso/10 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif-display font-bold text-lg text-espresso">100% Halal</h3>
+                                <p class="text-sm text-mocha mt-1">Prepared with clean, halal-certified ingredients for peace of mind.</p>
+                            </div>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-espresso/10 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="wallet" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif-display font-bold text-lg text-espresso">Student-Friendly</h3>
+                                <p class="text-sm text-mocha mt-1">Generous portions at affordable prices right near UMK Pengkalan Chepa.</p>
+                            </div>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-espresso/10 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif-display font-bold text-lg text-espresso">Open All Day</h3>
+                                <p class="text-sm text-mocha mt-1">From morning Nasi Lemak cravings to late-night Western platters.</p>
+                            </div>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-espresso/10 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif-display font-bold text-lg text-espresso">Local & Western</h3>
+                                <p class="text-sm text-mocha mt-1">Unique fusion plates like our signature Nasi Goreng Chicken Chop.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Preview: Popular Picks + Customer Love -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-terracotta font-bold">Customer Favourites</p>
+                            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-espresso mt-1">Signature Plates at D'47</h2>
+                        </div>
+                        <button onclick="navigateTo('menu')" class="text-sm font-bold text-terracotta hover:text-espresso flex items-center gap-1 transition">
+                            View Full Menu <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Review Banner -->
+                <div class="bg-espresso text-parchment rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex items-center gap-1 text-caramel">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <blockquote class="font-serif-display italic text-2xl sm:text-3xl leading-snug">
+                                “Nasi Ayam Gulai100% delicious, drinks are great, everything is delicious. CHEAP PRICE!”
+                            </blockquote>
+                            <p class="text-sm text-parchment/75 font-medium">— Sarah Rashid, Regular Customer in Pengkalan Chepa</p>
+                        </div>
+                        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3">
+                            <button onclick="navigateTo('reviews')" class="px-6 py-3.5 rounded-full bg-sand text-espresso font-bold text-sm hover:bg-white transition text-center">
+                                Read All Reviews
+                            </button>
+                            <button onclick="navigateTo('menu')" class="px-6 py-3.5 rounded-full bg-terracotta text-white font-bold text-sm hover:bg-caramel transition text-center">
+                                Order Online Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: ABOUT US                                          -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-16">
+                
+                <!-- Story Header -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-bold uppercase tracking-wider">Our Story • Est. 2024</span>
+                        <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-espresso leading-tight">
+                            Welcome to <span class="text-terracotta">D'47 Bistro Cafe!</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-mocha leading-relaxed">
+                            <strong>D'47 Bistro Cafe</strong> is an independent, neighborhood halal cafe and bistro located in the heart of <strong>Taman Bendahara, Pengkalan Chepa, Kelantan</strong>. Established in <strong>2024</strong>, our mission has always been simple: serve memorable, soul-warming meals that blend familiar Malaysian comfort food with modern Western classics.
+                        </p>
+                        <p class="text-base text-mocha/90 leading-relaxed">
+                            Guided by our motto <em>“Katakan pada Rasa” (Let the Pleasure Speak)</em>, we take pride in offering generous portions at student-friendly prices — making D'47 the go-to hangout spot for Universiti Malaysia Kelantan (UMK) students, lecturers, and local families alike.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-full bg-espresso text-parchment font-semibold text-sm hover:bg-terracotta transition">
+                                Browse Our Menu
+                            </button>
+                            <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-full bg-sand text-espresso font-semibold text-sm hover:bg-sandDark transition">
+                                Find Our Location
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Cozy Bistro Cafe Interior" onerror="this.src='https://placehold.co/600x700/E3D5C1/2C1E16?text=D47+Bistro+Ambiance'" class="rounded-3xl w-full h-72 sm:h-80 object-cover shadow-md">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="D'47 Modern Cuisine Spread" onerror="this.src='https://placehold.co/600x700/F0E7DA/2C1E16?text=Modern+Cuisine'" class="rounded-3xl w-full h-72 sm:h-80 object-cover shadow-md mt-8">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Core Value Pillars from Storyboard -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <p class="text-xs uppercase tracking-widest text-terracotta font-bold">Why Dine With Us</p>
+                        <h2 class="font-serif-display text-3xl font-bold text-espresso mt-1">Four Pillars of D'47 Hospitality</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-sand p-7 rounded-3xl border border-espresso/10 space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-espresso text-parchment flex items-center justify-center font-serif-display font-bold text-xl">01</div>
+                            <h3 class="font-serif-display text-xl font-bold text-espresso">Serving Budget-Friendly Dishes</h3>
+                            <p class="text-sm text-mocha leading-relaxed">Quality cafe dining shouldn't break the bank. Our menu starts from RM 2.50 for drinks and RM 3.50 for hearty local meals.</p>
+                        </div>
+
+                        <div class="bg-sand p-7 rounded-3xl border border-espresso/10 space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-serif-display font-bold text-xl">02</div>
+                            <h3 class="font-serif-display text-xl font-bold text-espresso">Available All Day</h3>
+                            <p class="text-sm text-mocha leading-relaxed">Whether it's breakfast Nasi Lemak, lunch Nasi Minyak, or dinner Western Grill, our kitchen stays ready all day long.</p>
+                        </div>
+
+                        <div class="bg-sand p-7 rounded-3xl border border-espresso/10 space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-espresso text-parchment flex items-center justify-center font-serif-display font-bold text-xl">03</div>
+                            <h3 class="font-serif-display text-xl font-bold text-espresso">Tailored to Students</h3>
+                            <p class="text-sm text-mocha leading-relaxed">Strategically situated in Taman Bendahara near UMK Pengkalan Chepa, designed as a comfortable space to eat, study, and unwind.</p>
+                        </div>
+
+                        <div class="bg-sand p-7 rounded-3xl border border-espresso/10 space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-serif-display font-bold text-xl">04</div>
+                            <h3 class="font-serif-display text-xl font-bold text-espresso">Malaysian & Western Fusion</h3>
+                            <p class="text-sm text-mocha leading-relaxed">We blend familiar Malaysian comfort dishes with crispy Western favourites — creating signature hits like Nasi Goreng Chicken Chop.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: MENU & BOOKING / ORDER SYSTEM                     -->
+        <!-- ========================================================= -->
+        <section id="page-menu" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                
+                <!-- Section Title -->
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-bold uppercase tracking-wider">Products & Services</span>
+                    <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-espresso mt-2">Our Menu & Online Order</h1>
+                    <p class="text-mocha mt-3 text-sm sm:text-base">
+                        Browse all available food and beverages at D'47 Bistro Cafe. Add your favourites to the cart and choose Dine-in, Takeout, or Delivery!
+                    </p>
+                </div>
+
+                <!-- Order Process Steps Banner (Matches Storyboard Page 4 & 8) -->
+                <div class="bg-sand rounded-2xl p-4 sm:p-5 border border-espresso/10 mb-10">
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-espresso">
+                        <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-espresso text-parchment flex items-center justify-center text-xs">1</span> Browse Menu</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-terracotta hidden sm:inline"></i>
+                        <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-espresso text-parchment flex items-center justify-center text-xs">2</span> Select Food</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-terracotta hidden sm:inline"></i>
+                        <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-espresso text-parchment flex items-center justify-center text-xs">3</span> Add to Cart</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-terracotta hidden sm:inline"></i>
+                        <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-espresso text-parchment flex items-center justify-center text-xs">4</span> Checkout & Confirm</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="menu-category-tabs">
+                    <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active-tab px-5 py-2.5 rounded-full text-sm font-bold bg-espresso text-parchment shadow transition">All Menu</button>
+                    <button onclick="filterMenu('local')" data-cat="local" class="menu-tab px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Nasi Lemak & Local</button>
+                    <button onclick="filterMenu('western')" data-cat="western" class="menu-tab px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Western Grill</button>
+                    <button onclick="filterMenu('beverages')" data-cat="beverages" class="menu-tab px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Minuman D'47</button>
+                </div>
+
+                <!-- Menu Grid + Embedded Booking/Order Panel Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Menu Items Grid (8 Cols) -->
+                    <div class="lg:col-span-8">
+                        <div id="menu-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Dynamically rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Booking & Order System Panel (4 Cols) -->
+                    <div id="order-panel-anchor" class="lg:col-span-4 bg-cream rounded-3xl p-6 border border-espresso/15 shadow-lg sticky top-24">
+                        <div class="flex items-center justify-between border-b border-espresso/10 pb-4 mb-4">
+                            <div>
+                                <h2 class="font-serif-display text-2xl font-bold text-espresso">Booking & Order</h2>
+                                <p class="text-xs text-mocha">Select order mode & review your cart</p>
+                            </div>
+                            <span id="panel-item-badge" class="bg-terracotta/15 text-terracotta text-xs font-bold px-3 py-1 rounded-full">0 items</span>
+                        </div>
+
+                        <!-- Order Mode Selector (Dine-in / Takeout / Delivery) -->
+                        <div class="mb-5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-mocha mb-2">1. Select Service Mode</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setOrderMode('Dine-in')" id="mode-dinein" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-espresso bg-espresso text-parchment transition text-center">
+                                    Dine-in
+                                </button>
+                                <button type="button" onclick="setOrderMode('Takeout')" id="mode-takeout" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-espresso/15 bg-sand text-espresso hover:border-terracotta transition text-center">
+                                    Takeout
+                                </button>
+                                <button type="button" onclick="setOrderMode('Delivery')" id="mode-delivery" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-espresso/15 bg-sand text-espresso hover:border-terracotta transition text-center">
+                                    Delivery
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cart Items List inside Panel -->
+                        <div class="mb-5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-mocha mb-2">2. Your Selected Items</label>
+                            <div id="inline-cart-list" class="max-h-56 overflow-y-auto space-y-2.5 pr-1">
+                                <!-- Cart items injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Subtotal -->
+                        <div class="bg-sand/70 rounded-2xl p-4 mb-5 space-y-1.5">
+                            <div class="flex justify-between text-xs text-mocha">
+                                <span>Subtotal</span>
+                                <span id="inline-subtotal">RM 0.00</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-mocha">
+                                <span id="delivery-fee-label">Service / Packaging</span>
+                                <span id="inline-fee">RM 0.00</span>
+                            </div>
+                            <div class="flex justify-between text-base font-bold text-espresso pt-2 border-t border-espresso/10">
+                                <span>Total Payable</span>
+                                <span id="inline-total" class="text-terracotta">RM 0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Customer Details Form -->
+                        <form id="quick-order-form" onsubmit="submitOrder(event)" class="space-y-3">
+                            <div>
+                                <input type="text" id="cust-name" required placeholder="Your Name (e.g. Aini Nadhirah)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+                            <div>
+                                <input type="tel" id="cust-phone" required placeholder="Phone / WhatsApp (e.g. 012-3456789)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+                            
+                            <!-- Dynamic Mode Specific Input -->
+                            <div id="mode-extra-field">
+                                <input type="text" id="cust-extra" required placeholder="Table No. or Arrival Time & Pax (e.g. 7:30 PM, 4 Pax)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+
+                            <div>
+                                <input type="text" id="cust-notes" placeholder="Special Request (e.g. Kurang manis, extra sambal)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-espresso text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                <span>Confirm Order</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: OUR GALLERY                                       -->
+        <!-- ========================================================= -->
+        <section id="page-gallery" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-bold uppercase tracking-wider">Visual Showcase</span>
+                    <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-espresso mt-2">Our Gallery</h1>
+                    <p class="text-mocha mt-3 text-sm sm:text-base">
+                        A closer look at our signature dishes, Western grills, and refreshing beverages. Click any dish to preview in full detail.
+                    </p>
+                </div>
+
+                <!-- Gallery Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+                    <button onclick="filterGallery('all')" data-gcat="all" class="gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-espresso text-parchment transition">All Photos</button>
+                    <button onclick="filterGallery('signature')" data-gcat="signature" class="gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Signature Rice Platters</button>
+                    <button onclick="filterGallery('western')" data-gcat="western" class="gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Western & Pasta</button>
+                    <button onclick="filterGallery('drinks')" data-gcat="drinks" class="gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition">Minuman D'47</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: CUSTOMER REVIEWS                                  -->
+        <!-- ========================================================= -->
+        <section id="page-reviews" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-bold uppercase tracking-wider">Testimonials</span>
+                    <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-espresso mt-2">Customers Reviews</h1>
+                    <p class="text-mocha mt-3 text-sm sm:text-base">
+                        Hear what students, locals, and visitors in Pengkalan Chepa say about their dining experience at D'47 Bistro Cafe.
+                    </p>
+                </div>
+
+                <!-- Reviews Cards Grid -->
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                    <!-- Populated via JS (includes Hanif Rahanan, Sarah Rashid, Aini Nadhirah + new submissions) -->
+                </div>
+
+                <!-- Interactive Leave a Review Box -->
+                <div class="max-w-2xl mx-auto bg-sand rounded-3xl p-6 sm:p-10 border border-espresso/15 shadow-md">
+                    <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso text-center">Share Your Experience</h2>
+                    <p class="text-center text-sm text-mocha mt-1 mb-6">Dined with us recently? Leave a rating and review below!</p>
+
+                    <form onsubmit="submitNewReview(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Your Name</label>
+                                <input type="text" id="rev-name" required placeholder="e.g. Muhammad Danial" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Rating</label>
+                                <select id="rev-rating" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm font-semibold text-espresso focus:outline-none focus:border-terracotta">
+                                    <option value="5">★★★★★ (5/5 - Excellent)</option>
+                                    <option value="4">★★★★☆ (4/5 - Very Good)</option>
+                                    <option value="3">★★★☆☆ (3/5 - Good)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Your Feedback</label>
+                            <textarea id="rev-comment" rows="3" required placeholder="Tell us about the food, price, or service..." class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-parchment font-bold text-sm transition shadow">
+                            Post Customer Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 6: CONTACT US                                        -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-bold uppercase tracking-wider">Get in Touch</span>
+                    <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-espresso mt-2">Contact Information</h1>
+                    <p class="text-mocha mt-3 text-sm sm:text-base">
+                        Visit us in Taman Bendahara, Pengkalan Chepa, or send us a message for group reservations, catering, and inquiries.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Column: Visit Us Card (Matches Storyboard Page 7) -->
+                    <div class="lg:col-span-5 bg-sand rounded-3xl p-7 sm:p-8 border border-espresso/15 shadow-md space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Visit Us!</span>
+                            <h2 class="font-serif-display text-2xl font-bold text-espresso mt-1">D'47 Bistro Cafe</h2>
+                            <p class="text-sm text-mocha mt-1">Open All Day • 100% Halal Neighborhood Bistro</p>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-espresso text-parchment flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-espresso">Address</p>
+                                    <p class="text-mocha">Taman Bendahara, Pengkalan Chepa, 16100 Kota Bharu, Kelantan (Near UMK Pengkalan Chepa & Pantai Timor Hypermarket)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-espresso">Phone & WhatsApp</p>
+                                    <div class="flex flex-wrap gap-3 mt-1">
+                                        <a href="tel:+60178572046" class="text-terracotta font-bold hover:underline">017-857-2046</a>
+                                        <a href="https://wa.me/60178572046?text=Assalamualaikum%20D'47%20Bistro%20Cafe,%20saya%20ingin%20bertanya..." target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-700 text-white text-xs font-semibold hover:bg-green-800 transition">
+                                            WhatsApp Us
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links from Storyboard -->
+                            <div class="pt-4 border-t border-espresso/10">
+                                <p class="font-bold text-espresso mb-3">Follow Our Social Media</p>
+                                <div class="space-y-2.5">
+                                    <a href="https://www.facebook.com/share/1FHXvb9jDpj" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-cream hover:bg-espresso hover:text-parchment transition group">
+                                        <i data-lucide="facebook" class="w-5 h-5 text-terracotta group-hover:text-caramel"></i>
+                                        <span class="font-medium text-xs sm:text-sm truncate">Facebook — D'47 Bistro Cafe</span>
+                                    </a>
+                                    <a href="https://www.tiktok.com/@d47bistrocafe" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-cream hover:bg-espresso hover:text-parchment transition group">
+                                        <i data-lucide="music-2" class="w-5 h-5 text-terracotta group-hover:text-caramel"></i>
+                                        <span class="font-medium text-xs sm:text-sm truncate">TikTok — @d47bistrocafe</span>
+                                    </a>
+                                    <a href="https://www.instagram.com/d47bistrocafe" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-cream hover:bg-espresso hover:text-parchment transition group">
+                                        <i data-lucide="instagram" class="w-5 h-5 text-terracotta group-hover:text-caramel"></i>
+                                        <span class="font-medium text-xs sm:text-sm truncate">Instagram — @d47bistrocafe</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Embedded Map + Contact Message Form -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Embedded Interactive Google Map centered on Taman Bendahara, Pengkalan Chepa -->
+                        <div class="bg-cream p-3 rounded-3xl border border-espresso/15 shadow-md overflow-hidden">
+                            <div class="rounded-2xl overflow-hidden h-64 sm:h-72 w-full">
+                                <iframe 
+                                    title="D'47 Bistro Cafe Location Map"
+                                    src="https://www.google.com/maps?q=Taman+Bendahara,+Pengkalan+Chepa,+16100+Kota+Bharu,+Kelantan&output=embed" 
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-mocha">
+                                <span>📍 Taman Bendahara, Pengkalan Chepa, Kelantan</span>
+                                <a href="https://maps.google.com/?q=Taman+Bendahara,+Pengkalan+Chepa,+Kelantan" target="_blank" rel="noopener" class="font-bold text-terracotta hover:underline flex items-center gap-1">
+                                    Get Directions <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Contact / Inquiry Form -->
+                        <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-espresso/15 shadow-md">
+                            <h3 class="font-serif-display text-2xl font-bold text-espresso mb-1">Send Us a Message</h3>
+                            <p class="text-xs sm:text-sm text-mocha mb-5">Have a question about bulk student orders, table booking, or feedback? Fill out the form below.</p>
+                            
+                            <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-espresso mb-1">Full Name</label>
+                                        <input type="text" id="contact-name" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-espresso mb-1">Email or Phone</label>
+                                        <input type="text" id="contact-info" required placeholder="017-XXXXXXX or email" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-espresso mb-1">Subject</label>
+                                    <select id="contact-subject" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                                        <option value="General Inquiry">General Inquiry</option>
+                                        <option value="Group / Student Event Booking">Group / Student Event Booking</option>
+                                        <option value="Catering & Bulk Order">Catering & Bulk Order</option>
+                                        <option value="Feedback & Suggestions">Feedback & Suggestions</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-espresso mb-1">Message</label>
+                                    <textarea id="contact-message" rows="3" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"></textarea>
+                                </div>
+                                <button type="submit" class="px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-parchment font-bold text-sm transition shadow">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-espresso text-parchment/90 border-t border-espresso/20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-parchment/15">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-terracotta text-white flex items-center justify-center font-serif-display font-bold">D'47</div>
+                        <span class="font-serif-display text-xl font-bold text-white">D'47 BISTROCAFE</span>
+                    </div>
+                    <p class="font-serif-display italic text-caramel text-base">“Let the Pleasure Speak” — Katakan pada Rasa</p>
+                    <p class="text-xs sm:text-sm text-parchment/75 max-w-md leading-relaxed">
+                        Independent neighborhood halal bistro & cafe in Taman Bendahara, Pengkalan Chepa, Kelantan. Serving budget-friendly Malaysian & Western comfort food all day.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif-display font-bold text-white mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-parchment/75">
+                        <li><button onclick="navigateTo('home')" class="hover:text-caramel transition">Home</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-caramel transition">About Us</button></li>
+                        <li><button onclick="navigateTo('menu')" class="hover:text-caramel transition">Menu & Order System</button></li>
+                        <li><button onclick="navigateTo('gallery')" class="hover:text-caramel transition">Our Gallery</button></li>
+                        <li><button onclick="navigateTo('reviews')" class="hover:text-caramel transition">Customer Reviews</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-caramel transition">Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif-display font-bold text-white mb-3">Visit & Order</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-parchment/75">
+                        <li>📍 Taman Bendahara, Pengkalan Chepa, Kelantan</li>
+                        <li>📞 017-857-2046</li>
+                        <li>🕒 Open All Day (100% Halal)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-parchment/60 gap-2">
+                <p>© 2024–2027 D'47 Bistro Cafe (Modern Cuisine). All rights reserved.</p>
+                <p>Taman Bendahara, Pengkalan Chepa, Kelantan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-parchment">
+            <div>
+                <h2 class="font-serif-display text-2xl font-bold text-espresso">Your Order Cart</h2>
+                <p class="text-xs text-mocha">D'47 Bistro Cafe • Modern Cuisine</p>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full bg-sand hover:bg-sandDark text-espresso transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="drawer-cart-items" class="flex-grow overflow-y-auto p-6 space-y-3">
+            <!-- Drawer cart items rendered via JS -->
+        </div>
+
+        <div class="p-6 border-t border-espresso/10 bg-parchment space-y-4">
+            <div class="flex justify-between items-center text-base font-bold text-espresso">
+                <span>Subtotal</span>
+                <span id="drawer-subtotal" class="text-terracotta text-xl">RM 0.00</span>
+            </div>
+            <button onclick="toggleCartDrawer(false); navigateTo('menu'); setTimeout(() => document.getElementById('order-panel-anchor').scrollIntoView({behavior:'smooth'}), 150)" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-parchment font-bold text-sm shadow transition">
+                Proceed to Checkout & Booking
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== LIGHTBOX MODAL (GALLERY) ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-espresso/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-parchment/20">
+            <div class="relative">
+                <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[65vh] object-cover">
+                <button onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-espresso/80 text-white flex items-center justify-center hover:bg-terracotta transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-terracotta">Category</span>
+                    <h3 id="lightbox-title" class="font-serif-display text-2xl font-bold text-espresso">Dish Name</h3>
+                    <p id="lightbox-desc" class="text-sm text-mocha mt-1">Description</p>
+                </div>
+                <button id="lightbox-order-btn" class="shrink-0 px-5 py-3 rounded-full bg-terracotta hover:bg-espresso text-white font-bold text-xs sm:text-sm transition">
+                    Order This Dish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ORDER RECEIPT / CONFIRMATION MODAL ==================== -->
+    <div id="receipt-modal" class="fixed inset-0 bg-espresso/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-espresso/15 space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif-display text-2xl font-bold text-espresso">Order Ticket Created!</h3>
+                <p class="text-xs text-mocha">Thank you for choosing D'47 Bistro Cafe. Review your summary below or send directly via WhatsApp.</p>
+            </div>
+
+            <div id="receipt-details" class="bg-parchment rounded-2xl p-4 border border-dashed border-espresso/25 text-xs space-y-2 font-mono text-espresso">
+                <!-- Receipt content injected via JS -->
+            </div>
+
+            <div class="space-y-2.5">
+                <a id="whatsapp-order-link" href="#" target="_blank" rel="noopener" class="w-full py-3.5 rounded-full bg-green-700 hover:bg-green-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Send Order to WhatsApp (017-857-2046)</span>
+                </a>
+                <button onclick="closeReceiptModal()" class="w-full py-3 rounded-full bg-sand hover:bg-sandDark text-espresso font-bold text-xs transition">
+                    Done & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-espresso text-parchment px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-semibold border border-parchment/15">
+        <i data-lucide="check" class="w-4 h-4 text-caramel"></i>
+        <span id="toast-msg">Added to order cart!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // 1. MENU & GALLERY DATA (Authentic D'47 Bistro Cafe Items from Storyboard)
+        const menuData = [
+            {
+                id: 'm1',
+                name: 'Nasi Ayam Gulai ',
+                category: 'local',
+                price: 8.50,
+                featured: true,
+                tag: 'House Signature',
+                desc: 'Aromatic Kelantanese spiced ghee rice served with sweet-spicy Ayam Masak Merah, acar jelatah, and papadom.',
+                img: 'img/nasia.jpeg'
+            },
+            {
+                id: 'm2',
+                name: 'Nasi Goreng Chicken Chop',
+                category: 'local',
+                price: 12.50,
+                featured: true,
+                tag: 'Student Best-Seller',
+                desc: 'Fragrant butter rice paired with crispy golden chicken chop, signature black pepper sauce, and coleslaw.',
+                img: 'img/nasigorengchickenchop.jpeg'
+            },
+            {
+                id: 'm3',
+                name: 'Buttermilk Chicken with Rice',
+                category: 'local',
+                price: 9.50,
+                featured: true,
+                tag: 'Creamy Favourite',
+                desc: 'Crispy popcorn chicken coated in rich, fragrant curry-leaf salted egg buttermilk sauce with steamed white rice.',
+                img: 'img/nasiayambuttermilk.jpeg'
+            },
+            {
+                id: 'm4',
+                name: 'Nasi Lemak Biasa',
+                category: 'local',
+                price: 3.50,
+                featured: false,
+                tag: 'Budget Friendly',
+                desc: 'Classic coconut milk steamed rice with house-made spicy sambal, crispy anchovies, roasted peanuts, cucumber & egg.',
+                img: 'img/nasilemak.jpeg'
+            },
+            {
+                id: 'm5',
+                name: 'Nasi Lemak Ayam Goreng',
+                category: 'local',
+                price: 7.50,
+                featured: false,
+                tag: 'All-Day Classic',
+                desc: 'Our signature Nasi Lemak served with spiced crispy fried chicken thigh and extra sambal.',
+                img: 'img/nasilemakayamgoreng.jpeg'
+            },
+            {
+                id: 'm6',
+                name: 'Mee Kari Special',
+                category: 'local',
+                price: 7.00,
+                featured: false,
+                tag: 'Comfort Bowl',
+                desc: 'Yellow noodles in rich, creamy coconut curry broth topped with chicken slices, fishballs, tofu puffs & lime.',
+                img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm7',
+                name: 'Chicken Chop',
+                category: 'western',
+                price: 12.00,
+                featured: false,
+                tag: 'Western Classic',
+                desc: 'Deep-fried boneless chicken thigh served with crispy French fries, coleslaw, and rich mushroom or black pepper gravy.',
+                img: 'img/chikenchop.jpg'
+            },
+            {
+                id: 'm8',
+                name: 'Chicken Grill',
+                category: 'western',
+                price: 14.00,
+                featured: false,
+                tag: 'Smoky & Juicy',
+                desc: 'Herb-marinated flame-grilled chicken chop accompanied by seasoned fries, garden salad, and black pepper sauce.',
+                img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm9',
+                name: 'Lamb Grill',
+                category: 'western',
+                price: 18.50,
+                featured: false,
+                tag: 'Chef Special',
+                desc: 'Tender marinated New Zealand lamb shoulder grilled to perfection with black pepper sauce, fries, and fresh salad.',
+                img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm10',
+                name: 'Spaghetti Bolognese',
+                category: 'western',
+                price: 10.50,
+                featured: true,
+                tag: 'Pasta Lover',
+                desc: 'Al dente spaghetti tossed in slow-simmered minced chicken & tomato herb ragu, finished with parmesan.',
+                img: 'img/spagati.jpeg'
+            },
+            {
+                id: 'm11',
+                name: 'Teh Tarik / Teh Ais',
+                category: 'beverages',
+                price: 2.50,
+                featured: false,
+                tag: 'Minuman D\'47',
+                desc: 'Creamy pulled Malaysian milk tea, available hot or ice-cold.',
+                img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm12',
+                name: 'Vico Ais Kaw',
+                category: 'beverages',
+                price: 3.50,
+                featured: false,
+                tag: 'Minuman D\'47',
+                desc: 'Thick, chocolatey iced Vico malt drink — a true student refresher.',
+                img: 'https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm13',
+                name: 'Kopi Kampung / Iced Latte',
+                category: 'beverages',
+                price: 4.50,
+                featured: false,
+                tag: 'Minuman D\'47',
+                desc: 'Freshly brewed aromatic local coffee blended with smooth milk over ice.',
+                img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'm14',
+                name: 'Milo Tabur Special',
+                category: 'beverages',
+                price: 4.50,
+                featured: false,
+                tag: 'Minuman D\'47',
+                desc: 'Rich iced Milo topped generously with crunchy chocolate malt powder.',
+                img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 2. REVIEWS DATA (Exact names & feedback from Storyboard Page 6)
+        let reviewsData = [
+            {
+                name: 'Hanif Rahanan',
+                rating: 5,
+                role: 'Local Diner',
+                comment: 'I am very satisfied with the service the staff provided me. The food is reasonably priced and very tasty.'
+            },
+            {
+                name: 'Sarah Rashid',
+                rating: 5,
+                role: 'Verified Customer',
+                comment: 'Nasi Ayam Gulai100% delicious, drinks are great, everything is delicious. CHEAP PRICE!'
+            },
+            {
+                name: 'Aini Nadhirah',
+                rating: 5,
+                role: 'UMK Student',
+                comment: "Good experience, reasonable price because it's close to UMK Pengkalan Chepa."
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let cart = [];
+        let orderMode = 'Dine-in';
+        let currentSlideIndex = 0;
+        const featuredSlides = menuData.filter(item => item.featured);
+
+        // 4. INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initCarousel();
+            renderHomeFeatured();
+            renderMenuGrid('all');
+            renderGallery('all');
+            renderReviews();
+            updateCartUI();
+        });
+
+        // 5. MULTI-PAGE NAVIGATION
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            // Show target page
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            // Update desktop active nav styling
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('active-nav');
+                if (btn.dataset.page === pageId) btn.classList.add('active-nav');
+            });
+
+            // Close mobile menu if open
+            document.getElementById('mobile-drawer').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // 6. HERO CAROUSEL LOGIC
+        function initCarousel() {
+            const dotsContainer = document.getElementById('carousel-dots');
+            dotsContainer.innerHTML = featuredSlides.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2.5 rounded-full transition-all ${idx === 0 ? 'w-7 bg-terracotta' : 'w-2.5 bg-espresso/25'}"></button>
+            `).join('');
+            updateCarouselContent();
+        }
+
+        function updateCarouselContent() {
+            const slide = featuredSlides[currentSlideIndex];
+            document.getElementById('carousel-img').src = slide.img;
+            document.getElementById('carousel-tag').textContent = slide.tag;
+            document.getElementById('carousel-title').textContent = slide.name;
+            document.getElementById('carousel-desc').textContent = slide.desc;
+            document.getElementById('carousel-price').textContent = `Add • RM ${slide.price.toFixed(2)}`;
+
+            const dots = document.getElementById('carousel-dots').children;
+            Array.from(dots).forEach((dot, idx) => {
+                dot.className = `h-2.5 rounded-full transition-all ${idx === currentSlideIndex ? 'w-7 bg-terracotta' : 'w-2.5 bg-espresso/25'}`;
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % featuredSlides.length;
+            updateCarouselContent();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + featuredSlides.length) % featuredSlides.length;
+            updateCarouselContent();
+        }
+
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            updateCarouselContent();
+        }
+
+        function addCarouselItemToCart() {
+            const slide = featuredSlides[currentSlideIndex];
+            addToCart(slide.id);
+        }
+
+        // 7. RENDER HOME FEATURED GRID
+        function renderHomeFeatured() {
+            const container = document.getElementById('home-featured-grid');
+            container.innerHTML = featuredSlides.map(item => `
+                <div class="bg-cream rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-sand">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/600x400/E3D5C1/2C1E16?text=${encodeURIComponent(item.name)}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-espresso/85 text-parchment text-[11px] font-bold px-2.5 py-1 rounded-full">${item.tag}</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif-display font-bold text-lg text-espresso">${item.name}</h3>
+                            <p class="text-xs text-mocha mt-1.5 line-clamp-2">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex items-center justify-between">
+                        <span class="font-bold text-terracotta text-base">RM ${item.price.toFixed(2)}</span>
+                        <button onclick="addToCart('${item.id}')" class="px-4 py-2 rounded-full bg-sand hover:bg-espresso hover:text-parchment text-espresso text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // 8. RENDER & FILTER MENU
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                if (tab.dataset.cat === category) {
+                    tab.className = 'menu-tab active-tab px-5 py-2.5 rounded-full text-sm font-bold bg-espresso text-parchment shadow transition';
+                } else {
+                    tab.className = 'menu-tab px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition';
+                }
+            });
+            renderMenuGrid(category);
+        }
+
+        function renderMenuGrid(category) {
+            const container = document.getElementById('menu-items-grid');
+            const filtered = category === 'all' ? menuData : menuData.filter(item => item.category === category);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-cream rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-sand overflow-hidden">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/600x400/E3D5C1/2C1E16?text=${encodeURIComponent(item.name)}'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-parchment/95 text-espresso text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+                                RM ${item.price.toFixed(2)}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${item.tag}</span>
+                            <h3 class="font-serif-display text-xl font-bold text-espresso mt-0.5">${item.name}</h3>
+                            <p class="text-xs sm:text-sm text-mocha mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="addToCart('${item.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-terracotta hover:text-white text-espresso font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Add to Cart • RM ${item.price.toFixed(2)}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // 9. CART & ORDER SYSTEM LOGIC
+        function addToCart(itemId) {
+            const product = menuData.find(m => m.id === itemId);
+            if (!product) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to your order!`);
+        }
+
+        function updateQuantity(itemId, delta) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            const mapIds = { 'Dine-in': 'mode-dinein', 'Takeout': 'mode-takeout', 'Delivery': 'mode-delivery' };
+            
+            Object.entries(mapIds).forEach(([key, elId]) => {
+                const btn = document.getElementById(elId);
+                if (key === mode) {
+                    btn.className = 'order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-espresso bg-espresso text-parchment transition text-center';
+                } else {
+                    btn.className = 'order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-espresso/15 bg-sand text-espresso hover:border-terracotta transition text-center';
+                }
+            });
+
+            const extraInput = document.getElementById('cust-extra');
+            if (mode === 'Dine-in') {
+                extraInput.placeholder = 'Table No. or Arrival Time & Pax (e.g. 7:30 PM, 4 Pax)';
+            } else if (mode === 'Takeout') {
+                extraInput.placeholder = 'Estimated Pickup Time (e.g. In 20 mins / 6:15 PM)';
+            } else {
+                extraInput.placeholder = 'Delivery Address (Taman Bendahara / UMK Campus)';
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const fee = (orderMode === 'Delivery' && totalItems > 0) ? 3.00 : 0.00;
+            const grandTotal = subtotal + fee;
+
+            // Update Badges
+            document.getElementById('header-cart-count').textContent = totalItems;
+            document.getElementById('panel-item-badge').textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+
+            // Update Inline Panel Cart
+            const inlineList = document.getElementById('inline-cart-list');
+            const drawerList = document.getElementById('drawer-cart-items');
+
+            if (cart.length === 0) {
+                const emptyHTML = `
+                    <div class="text-center py-6 px-3 bg-parchment rounded-2xl border border-dashed border-espresso/15">
+                        <p class="text-xs text-mocha">Your cart is empty. Select delicious dishes from the menu!</p>
+                    </div>
+                `;
+                inlineList.innerHTML = emptyHTML;
+                drawerList.innerHTML = emptyHTML;
+            } else {
+                const itemsHTML = cart.map(item => `
+                    <div class="flex items-center justify-between gap-2 bg-parchment p-3 rounded-xl border border-espresso/10">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-espresso truncate">${item.name}</p>
+                            <p class="text-[11px] text-terracotta font-semibold">RM ${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="updateQuantity('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-sand hover:bg-espresso hover:text-white text-espresso font-bold text-xs flex items-center justify-center transition">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button type="button" onclick="updateQuantity('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-sand hover:bg-espresso hover:text-white text-espresso font-bold text-xs flex items-center justify-center transition">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                inlineList.innerHTML = itemsHTML;
+                drawerList.innerHTML = itemsHTML;
+            }
+
+            document.getElementById('inline-subtotal').textContent = `RM ${subtotal.toFixed(2)}`;
+            document.getElementById('delivery-fee-label').textContent = orderMode === 'Delivery' ? 'Pengkalan Chepa Delivery' : 'Service / Packaging';
+            document.getElementById('inline-fee').textContent = `RM ${fee.toFixed(2)}`;
+            document.getElementById('inline-total').textContent = `RM ${grandTotal.toFixed(2)}`;
+            document.getElementById('drawer-subtotal').textContent = `RM ${subtotal.toFixed(2)}`;
+        }
+
+        function toggleCartDrawer(open) {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('Please add at least one item to your cart first!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const extra = document.getElementById('cust-extra').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim() || 'None';
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const fee = orderMode === 'Delivery' ? 3.00 : 0.00;
+            const total = subtotal + fee;
+            const orderId = 'D47-' + Math.floor(1000 + Math.random() * 9000);
+
+            const itemsSummary = cart.map(i => `• ${i.qty}x ${i.name} (RM ${(i.price * i.qty).toFixed(2)})`).join('\n');
+
+            // Populate Receipt Modal
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between font-bold border-b border-espresso/15 pb-1.5">
+                    <span>ORDER ID: ${orderId}</span>
+                    <span>MODE: ${orderMode.toUpperCase()}</span>
+                </div>
+                <p><strong>Customer:</strong> ${name} (${phone})</p>
+                <p><strong>Details:</strong> ${extra}</p>
+                <p><strong>Notes:</strong> ${notes}</p>
+                <div class="border-t border-espresso/15 pt-1.5 space-y-1">
+                    ${cart.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span>RM ${(i.price * i.qty).toFixed(2)}</span></div>`).join('')}
+                </div>
+                <div class="border-t border-espresso/15 pt-1.5 flex justify-between font-bold text-sm text-terracotta">
+                    <span>TOTAL PAID / DUE</span>
+                    <span>RM ${total.toFixed(2)}</span>
+                </div>
+            `;
+
+            // Pre-formatted WhatsApp Order Link to D'47 Bistro Cafe (017-857-2046)
+            const waText = encodeURIComponent(
+                `Assalamualaikum D'47 Bistro Cafe! Saya ingin membuat pesanan:\n\n` +
+                `*Order ID:* ${orderId}\n` +
+                `*Mode:* ${orderMode}\n` +
+                `*Nama:* ${name}\n` +
+                `*No. Tel:* ${phone}\n` +
+                `*Info:* ${extra}\n` +
+                `*Nota:* ${notes}\n\n` +
+                `*Senarai Pesanan:*\n${itemsSummary}\n\n` +
+                `*Jumlah:* RM ${total.toFixed(2)}`
+            );
+            document.getElementById('whatsapp-order-link').href = `https://wa.me/60178572046?text=${waText}`;
+
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Reset cart after generating ticket
+            cart = [];
+            updateCartUI();
+            document.getElementById('quick-order-form').reset();
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 10. GALLERY & LIGHTBOX LOGIC
+        function filterGallery(gcat) {
+            document.querySelectorAll('.gal-tab').forEach(btn => {
+                if (btn.dataset.gcat === gcat) {
+                    btn.className = 'gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-espresso text-parchment transition';
+                } else {
+                    btn.className = 'gal-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-sand text-espresso hover:bg-sandDark transition';
+                }
+            });
+            renderGallery(gcat);
+        }
+
+        function renderGallery(gcat) {
+            const galleryItems = menuData.map(item => {
+                let galCategory = 'signature';
+                if (item.category === 'western') galCategory = 'western';
+                if (item.category === 'beverages') galCategory = 'drinks';
+                return { ...item, galCategory };
+            });
+
+            const filtered = gcat === 'all' ? galleryItems : galleryItems.filter(g => g.galCategory === gcat);
+            const grid = document.getElementById('gallery-grid');
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openLightbox('${item.id}')" class="group relative rounded-3xl overflow-hidden bg-sand aspect-[4/3] cursor-pointer border border-espresso/10 shadow-sm hover:shadow-xl transition">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/600x450/E3D5C1/2C1E16?text=${encodeURIComponent(item.name)}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-parchment flex items-end justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-caramel font-bold">${item.tag}</span>
+                            <h3 class="font-serif-display text-lg font-bold">${item.name}</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-parchment/20 backdrop-blur-xs flex items-center justify-center text-white">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openLightbox(itemId) {
+            const item = menuData.find(m => m.id === itemId);
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.img;
+            document.getElementById('lightbox-cat').textContent = item.tag;
+            document.getElementById('lightbox-title').textContent = `${item.name} — RM ${item.price.toFixed(2)}`;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+            
+            const orderBtn = document.getElementById('lightbox-order-btn');
+            orderBtn.onclick = () => {
+                addToCart(item.id);
+                closeLightbox();
+                navigateTo('menu');
+            };
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 11. REVIEWS RENDER & LIVE SUBMISSION
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            grid.innerHTML = reviewsData.map(rev => {
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                const initials = rev.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                return `
+                    <div class="bg-cream rounded-3xl p-7 border border-espresso/10 shadow-sm flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-sand border border-terracotta/30 text-espresso font-serif-display font-bold flex items-center justify-center text-base">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <h3 class="font-serif-display font-bold text-lg text-espresso">${rev.name}</h3>
+                                    <p class="text-xs text-mocha">${rev.role}</p>
+                                </div>
+                            </div>
+                            <div class="text-terracotta text-base tracking-wider">${stars}</div>
+                            <p class="text-sm text-espresso/90 leading-relaxed italic">“${rev.comment}”</p>
+                        </div>
+                        <div class="pt-3 border-t border-espresso/10 text-[11px] text-mocha flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-terracotta"></i> Verified Diner at D'47 Bistro Cafe
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function submitNewReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value, 10);
+            const comment = document.getElementById('rev-comment').value.trim();
+
+            reviewsData.unshift({
+                name,
+                rating,
+                role: 'Recent Customer',
+                comment
+            });
+
+            renderReviews();
+            e.target.reset();
+            showToast('Thank you! Your review has been published.');
+        }
+
+        // 12. CONTACT FORM SUBMISSION
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            e.target.reset();
+            showToast(`Thank you, ${name}! Your message has been sent to D'47 Bistro Cafe.`);
+        }
+
+        // 13. TOAST NOTIFICATION HELPER
+        let toastTimeout;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = message;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
